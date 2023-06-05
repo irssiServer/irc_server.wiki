@@ -1,27 +1,14 @@
 # ft_irc
-
 | 프로그램이름 | ircserv |
 | --- | --- |
 | 파일 | Makefile, *.{h, hpp}, *.cpp, *.tpp, *.ipp |
-| 매개변수 | port: 수신 포트
-password: 연결 비밀번호
-예시) ./ircserv <port> <password> |
-| 사용가능한
-외부 함수 | Everything in C++ 98.
-socket, setsockopt, getsockname, getprotobyname,
-gethostbyname, getaddrinfo, freeaddrinfo, bind,
-connect, listen, accept, htons, htonl, ntohs,
-ntohl, inet_addr, inet_ntoa, send, recv, signal,
-lseek, fstat, fcntl, poll (or select(), kqueue(), or epoll()) |
+| 매개변수 | port: 수신 포트<br>password: 연결 비밀번호<br>예시) ./ircserv <port> <password> |
+| 사용가능한 외부 함수 | Everything in C++ 98.<br>socket, setsockopt, getsockname, getprotobyname,<br>gethostbyname, getaddrinfo, freeaddrinfo, bind,<br>connect, listen, accept, htons, htonl, ntohs,<br>ntohl, inet_addr, inet_ntoa, send, recv, signal,<br>lseek, fstat, fcntl, poll (or select(), kqueue(), or epoll()) |
 
-클라이언트를 개발해서는 안 됩니다.
-
-서버 간 통신을 처리해서는 안 됩니다.
-
-port: 포트: IRC 서버가 들어오는 IRC 연결을 수신 대기할 포트 번호입니다.
-
-password: 연결 비밀번호입니다. 서버에 연결을 시도하는 모든 IRC 클라이언트가 이 비밀번호를 입력해야 합니다.
-
+클라이언트를 개발해서는 안 됩니다.  
+서버 간 통신을 처리해서는 안 됩니다.  
+port: 포트: IRC 서버가 들어오는 IRC 연결을 수신 대기할 포트 번호입니다.  
+password: 연결 비밀번호입니다. 서버에 연결을 시도하는 모든 IRC 클라이언트가 이 비밀번호를 입력해야 합니다.  
 - 서버는 동시에 여러 클라이언트를 처리할 수 있어야 하며 중단되지 않아야 합니다.
 - Forking은 허용되지 않습니다. 모든 I/O 작업은 차단되지 않아야 합니다.
 - 이러한 모든 작업(읽기, 쓰기뿐만 아니라 듣기 등)을 처리하는 데는 하나의 poll()(또는 이에 상응하는 함수)만 사용할 수 있습니다.
@@ -35,9 +22,7 @@ password: 연결 비밀번호입니다. 서버에 연결을 시도하는 모든 
 ### 채널(채팅방)
 
 채널의 모든 클라이언트는 해당 채널로 주소가 지정된 모든 메시지를 수신합니다. 
-
 채널은 첫 번째 클라이언트가 채널에 가입할 때 암시적으로 생성되고 마지막 클라이언트가 채널을 떠날 때 사라진다. 
-
 채널이 존재하는 동안 모든 클라이언트는 채널 이름을 사용하여 채널을 참조할 수 있습니다. '채널 소유권' 개념을 지원하는 네트워크는 연결된 클라이언트가 없는 동안 어떤 방식으로든 특정 채널을 유지할 수 있습니다.
 
 한 유저가 채널을 여러개 가입할 수 있다(유저가 현재 다른 채널에서 활동하고 있어도 일반적으로 서버에서는 메시지를 보낸다(이때 어떻게 처리하냐는 클라이언트의 몫)).
@@ -54,7 +39,6 @@ kqueue를 통해 이벤트 감지 →
 <summary>
 <h2>명령어</h2>
 </summary>
-<div markdown="1">
 
 ### 전체 명령어 리스트
 
@@ -135,15 +119,12 @@ kqueue를 통해 이벤트 감지 →
     - *[User mode](https://modern.ircdocs.horse/#user-mode)*
     - *[Channel mode](https://modern.ircdocs.horse/#channel-mode)*
 
-</div>
 </details>
 
 <details>
 <summary>
 <h2>클래스</h2>
 </summary>
-<div markdown="1">       
-
 ### user, channel 매니저
 
 채널 생성과 파괴, 유저 생성과 파괴, 유저의 채널 가입등 전반적인 관리 업무 담당  
@@ -171,14 +152,12 @@ Id : 고유 식별번호
 ConnectChannel(Channel) 채널에 접속하는 명령어  
 UnConnectChannel(Channel) 채널에서 나가는 명령어  
 
-</div>
 </details>
 
 <details>
 <summary>
 <h3> 메시지의 형식 </h3>
 </summary>
-<div markdown="1"> 
 
 `['@' <tags> SPACE] [':' <source> SPACE] <command> <parameters> <crlf>`
 
@@ -192,8 +171,6 @@ UnConnectChannel(Channel) 채널에서 나가는 명령어
 (ex a b c = “a”, “b”, “c” 를 3개의 인자로 인식)
 (ex :a b c = “a b c”로 하나의 인자로 인식)
 5. crlf : 끝을 의미 마지막에 꼭 넣어줘야한다.
-
-</div>
 </details>
 
 - 512바이트 이상을 보내도 처리해야 된다(보통 510바이트까지 자르고 뒤에 crlf를 붙임).  
