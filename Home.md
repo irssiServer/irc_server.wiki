@@ -1,3 +1,5 @@
+- [과제 요약](https://github.com/yugd1211/irc_server/wiki/%EA%B3%BC%EC%A0%9C-%EC%9A%94%EC%95%BD)
+
 # ft_irc
 | 프로그램이름 | ircserv |
 | --- | --- |
